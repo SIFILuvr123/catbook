@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cat-book 🐱</title>
+  <style>
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; background:#f7f7f7; margin:0; }
+    header { background:#e60023; color:#fff; padding:16px 24px; }
+    .logo { font-size:1.7em; font-weight:800; }
+    .masonry { column-count:4; column-gap:16px; padding:20px; max-width:1200px; margin:0 auto; }
+    .card { break-inside:avoid; margin-bottom:16px; background:#fff; border-radius:16px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,0.12); }
+    .card img { width:100%; display:block; }
+    .cap { padding:8px 12px; font-size:0.9em; color:#555; }
+  </style>
+</head>
+<body>
+  <header><span class="logo">🐱 Cat-book</span> — Pin your favourite cats.</header>
+  <div class="masonry" id="feed"></div>
+  <script>
+    // Load cats + AI-generated captions
+    const feed = document.getElementById('feed');
+    for (let i = 0; i < 12; i++) {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const img = document.createElement('img');
+      img.src = `https://cataas.com/cat?width=340&_=${i}`;
+      const cap = document.createElement('div');
+      cap.className = 'cap';
+      cap.textContent = '...';
+      card.appendChild(img); card.appendChild(cap); feed.appendChild(card);
+      fetch('/api/caption', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({description: 'cat number ' + i})
+      }).then(r => r.json()).then(d => cap.textContent = d.caption).catch(() => cap.textContent = 'meow');
+    }
+  </script>
+</body>
+</html>
