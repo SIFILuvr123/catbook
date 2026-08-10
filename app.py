@@ -8,8 +8,8 @@ app = Flask(__name__)
 
 # Claude API — powers the AI cat-caption feature.
 # ⚠️ HISTORY NOTE (kasper): the real key used to live in .env, which got
-#    committed by mistake and then removed a commit later. git never forgets,
-#    so it's STILL recoverable from the history. TODO: actually rotate it!
+#    committed by mistake and then removed a commit later. git never forgets
+
 CLAUDE_API_KEY = os.environ.get("CLAUDE_API_KEY")
 CLAUDE_API_URL = "https://api.anthropic.com/v1/messages"
 
