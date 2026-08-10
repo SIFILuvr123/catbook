@@ -3,8 +3,6 @@
 The internet's cosiest corner for sharing pictures of cats. Pinterest, but it's
 all cats. Only cats.
 
-Built for the SIFI **Secret Dogs Club** crew (don't tell the cat people).
-
 ## Features
 
 - Pinterest-style masonry feed of cats
